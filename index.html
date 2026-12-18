@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KaryaVisual — Agensi Kreatif & Digital</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigasi Bar Glassmorphism -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">Karya<span>Visual</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Ganti Tema">☀️</button>
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <span class="badge">Agensi Digital Kreatif</span>
+        <h1>Wujudkan Ide Digital yang <span class="gradient-text">Cepat & Memukau</span></h1>
+        <p>Kami merancang website modern, aplikasi interaktif, dan identitas visual dengan performa tinggi 60fps untuk membantu brand kamu tampil menonjol.</p>
+        <div class="hero-buttons">
+          <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+          <a href="#kontak" class="btn btn-secondary">Mulai Diskusi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layanan Section -->
+    <section id="layanan" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Layanan Kami</h2>
+          <p>Solusi digital terpadu yang ringan, responsif, dan siap berkembang.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-icon">🎨</div>
+            <h3>UI/UX Design</h3>
+            <p>Antarmuka yang intuitif dan estetik agar pengunjung betah berlama-lama di website kamu.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Pengembangan web modern yang dioptimalkan agar cepat dimuat di semua perangkat.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Branding & Strategi</h3>
+            <p>Membangun identitas visual yang kuat dan konsisten untuk meningkatkan daya saing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek Section -->
+    <section id="proyek" class="section alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Proyek Pilihan</h2>
+          <p>Beberapa karya terbaik yang telah kami selesaikan.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="web">Web App</button>
+          <button class="filter-btn" data-filter="design">UI/UX</button>
+          <button class="filter-btn" data-filter="branding">Branding</button>
+        </div>
+
+        <div class="grid grid-3" id="projectGrid">
+          <!-- Diisi secara dinamis oleh script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section id="testimoni" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Kata Klien</h2>
+          <p>Apa kata mereka yang telah bekerja sama dengan kami.</p>
+        </div>
+        <div class="testimonial-wrapper">
+          <div class="testimonial-card" id="testimonialCard">
+            <p class="quote" id="testiQuote"></p>
+            <div class="author">
+              <strong id="testiName"></strong>
+              <span id="testiRole"></span>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button id="prevTesti" class="icon-btn" aria-label="Sebelumnya">←</button>
+            <button id="nextTesti" class="icon-btn" aria-label="Berikutnya">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="section alt-bg">
+      <div class="container contact-container">
+        <div class="section-header">
+          <h2>Hubungi Kami</h2>
+          <p>Punya ide proyek? Kirim pesan dan kami akan segera merespons.</p>
+        </div>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" placeholder="Contoh: Budi Santoso" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="budi@email.com" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="form-group">
+            <label for="message">Pesan</label>
+            <textarea id="message" rows="4" placeholder="Ceritakan singkat proyek kamu..." required></textarea>
+            <small class="error-msg"></small>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 KaryaVisual. Dibuat dengan fokus pada kecepatan dan estetika.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Proyek -->
+  <div id="projectModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" aria-label="Tutup">&times;</button>
+      <span class="badge" id="modalCategory"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button id="backToTop" class="back-to-top" aria-label="Kembali ke atas">↑</button>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
